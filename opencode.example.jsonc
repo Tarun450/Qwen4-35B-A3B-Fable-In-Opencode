@@ -1,0 +1,40 @@
+// OpenCode Desktop configuration for Qwen4-35B-A3B Fable Coding on Kaggle.
+//
+// Save as one of:
+//   ~/.config/opencode/opencode.jsonc   (user-wide, Linux/macOS)
+//   %APPDATA%\opencode\opencode.jsonc  (user-wide, Windows)
+//   ./opencode.jsonc                   (per-project)
+//
+// Replace YOUR-PINGGY-SUBDOMAIN with the host printed by start_tunnel.py and
+// keep the /v1 suffix. Pinggy URLs change on every tunnel restart.
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "provider": {
+    "kaggle-qwen4-fable": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Kaggle Qwen4 Fable",
+      "options": {
+        "baseURL": "https://YOUR-PINGGY-SUBDOMAIN.pinggy.link/v1",
+        "apiKey": "local",
+        // Kaggle T4 x2 + 32k context is slow; give generations up to 15 min
+        // before OpenCode aborts a stream.
+        "timeout": 900000,
+        "chunkTimeout": 900000
+      },
+      "models": {
+        // Must match llama-server's --alias.
+        "qwen4-fable": {
+          "name": "Qwen4-35B-A3B Fable Coding",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+
+  // Make the remote model the default for new sessions.
+  "model": "kaggle-qwen4-fable/qwen4-fable"
+}
